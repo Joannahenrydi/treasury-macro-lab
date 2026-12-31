@@ -1,0 +1,13 @@
+period,first,second,diff_pp,se_pp,p,holm
+walk,Goldilocks,Reflation,-0.0255712,1.3269021,0.9846246,1.0000000
+walk,Goldilocks,Stagflation,-0.6693261,0.9147330,0.4643410,1.0000000
+walk,Goldilocks,Slowdown,0.8376963,1.0839448,0.4396277,1.0000000
+walk,Reflation,Stagflation,-0.6437550,1.4779146,0.6631391,1.0000000
+walk,Reflation,Slowdown,0.8632675,1.5995800,0.5894151,1.0000000
+walk,Stagflation,Slowdown,1.5070225,1.2719859,0.2361047,1.0000000
+test,Goldilocks,Reflation,,,,
+test,Goldilocks,Stagflation,,,,
+test,Goldilocks,Slowdown,,,,
+test,Reflation,Stagflation,,,,
+test,Reflation,Slowdown,,,,
+test,Stagflation,Slowdown,,,,

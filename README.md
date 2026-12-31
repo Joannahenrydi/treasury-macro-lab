@@ -18,6 +18,7 @@ python -m pip install -r requirements.txt
 python research.py
 python financing.py
 python inference.py
+python regimes.py
 python -m unittest
 ```
 
@@ -34,3 +35,9 @@ Over 2022–25, C gained 10.48 percentage points relative to the eight-year benc
 ## Is the timing premium repeatable?
 
 The 2022–25 cumulative gap of +2.16 percentage points has a 95% circular block bootstrap interval of −1.84 to +5.92 points (21 sessions). The annualized three-factor intercept was +0.49% (HAC p = 0.372). Neither result establishes repeatable timing skill. [Methods](REPORT.md#inference) · [Bootstrap](bootstrap.csv) · [Regression](regression.csv)
+
+## Does the timing gap depend on the survey outlook?
+
+[Protocol](REGIME_PLAN.md) · [Findings](REPORT.md#regimes) · [Release calendar](regime_calendar.csv) · [Portfolio results](regimes.csv) · [Pairwise tests](contrasts.csv)
+
+Only two forecast states occurred in 2022–25. The smaller group contained four survey vintages, below the five-release threshold. No early-period contrast survived Holm correction. No trading rule changed.
