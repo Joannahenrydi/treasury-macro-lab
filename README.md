@@ -19,6 +19,8 @@ python research.py
 python financing.py
 python inference.py
 python regimes.py
+python stress.py
+python stress_plot.py
 python -m unittest
 ```
 
@@ -41,3 +43,9 @@ The 2022–25 cumulative gap of +2.16 percentage points has a 95% circular block
 [Protocol](REGIME_PLAN.md) · [Findings](REPORT.md#regimes) · [Release calendar](regime_calendar.csv) · [Portfolio results](regimes.csv) · [Pairwise tests](contrasts.csv)
 
 Only two forecast states occurred in 2022–25. The smaller group contained four survey vintages, below the five-release threshold. No early-period contrast survived Holm correction. No trading rule changed.
+
+## Curve shocks and hedge trade-offs
+
+[Stress report](REPORT.md#stress) · [Snapshot](stress.csv) · [Historical distributions](stress_history.csv)
+
+![Curve scenario P&L](stress.png)
