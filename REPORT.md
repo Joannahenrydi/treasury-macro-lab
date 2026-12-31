@@ -1,5 +1,7 @@
 # What drove Treasury losses, and which hedges helped?
 
+**Joannahenrydi** · Treasury Macro Lab · v1.0.0 · 31 December 2026 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
 **Duration exposure explains most of the curve strategy's advantage.** From 2022 through 2025, Strategy C lost 9.01% after financing and trading costs. The eight-year benchmark lost 19.48%. Matching C's average exposures at three maturities explains 8.32 of the 10.48 percentage points separating them. The remaining 2.16 points are too uncertain to establish repeatable timing skill.
 
 [Portfolio design](#design) · [Funding](#funding) · [Timing tests](#inference) · [Survey regimes](#regimes) · [Stress tests](#stress) · [Hedge optimization](#optimization)

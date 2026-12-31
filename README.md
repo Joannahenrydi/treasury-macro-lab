@@ -1,4 +1,7 @@
 # Treasury Macro Lab
+
+**Joannahenrydi** · [v1.0.0](https://github.com/Joannahenrydi/treasury-macro-lab/releases/tag/v1.0.0) · [PDF report](REPORT.pdf) · [Download offline dashboard](https://github.com/Joannahenrydi/treasury-macro-lab/releases/download/v1.0.0/dashboard.html)
+
 **U.S. Treasury Portfolio · Macro Regimes, P&L Attribution and Dynamic Hedging**
 
 [Research report](REPORT.md) · [Annual results](results.csv) · [Curve PCA](pca.csv) · [Survey vintages](survey.csv)
@@ -22,6 +25,7 @@ python regimes.py
 python stress.py
 python stress_plot.py
 python optimize.py
+python dashboard.py
 python -m unittest
 ```
 
@@ -56,3 +60,9 @@ Only two forecast states occurred in 2022–25. The smaller group contained four
 [Five objectives](REPORT.md#optimization) · [Results](hedge_results.csv) · [Daily positions](hedge_daily.csv) · [Final exposures](hedge_snapshot.csv) · [Optimizer](optimize.py)
 
 Each rule removes 25% of Strategy C's DV01. In 2022–25 the proportional hedge reduced annual volatility from 4.15% to 3.11%. Risk budgeting reached 3.10%. Minimax limited drawdown to 9.70% but left at least one maturity net short on 53% of days.
+
+## Dashboard and report
+
+Open `docs/index.html` locally to explore the curve, attribution, regimes, hedge frontier and stress scenarios. The HTML includes the observations and needs no server. To rebuild the PDF, install Pandoc and Chrome, set `CHROME` to the browser executable if outside macOS, then run `python render_report.py`.
+
+The research report by Joannahenrydi is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This notice applies to the report only. Third-party data retain their original terms. See [release notes](CHANGELOG.md) and [input hashes](sources.txt).

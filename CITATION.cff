@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite this version when using the Treasury Macro Lab research."
+title: "Treasury Macro Lab: What drove Treasury losses, and which hedges helped?"
+authors:
+  - name: "Joannahenrydi"
+version: "1.0.0"
+date-released: "2026-12-31"
+repository-code: "https://github.com/Joannahenrydi/treasury-macro-lab"
+type: software

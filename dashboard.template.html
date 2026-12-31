@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Treasury Macro Lab | Research dashboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#142d41;font:16px/1.5 system-ui;font-variant-numeric:tabular-nums}header,footer{background:#10283c;color:white}main,.wrap{max-width:1160px;margin:auto;padding:36px 28px}small,b,label{font-size:13px;font-weight:650}small{color:#84dfcf;letter-spacing:2px}h1{font:clamp(32px,5vw,55px) Georgia;margin:18px 0}header p{max-width:800px;color:#d0e1ea;font-size:18px}h2{font:30px Georgia;margin:0 0 12px}h3{margin-bottom:8px}p{margin:8px 0 16px}.muted,section p{font-size:14px;color:#496174}section{background:white;padding:26px;margin-bottom:22px;border-top:3px solid #19786f;break-inside:avoid}.flex{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.grid>*{min-width:0}select,button,input{font:inherit;padding:7px;background:white;border:1px solid #acbdc5;border-radius:4px;color:#153145;max-width:100%}button{cursor:pointer}input[type=range]{accent-color:#087c70;width:100%}svg{display:block;width:100%;font:14px system-ui;fill:#3b5666}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:right;padding:9px;border-bottom:1px solid #dae5e7;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{font-size:12px;color:#51687a}tr:hover{background:#f1f7f6}.bar{display:grid;grid-template-columns:105px 1fr 70px;gap:8px;font-size:14px;margin:10px 0}.bar i{background:linear-gradient(90deg,transparent 49.7%,#cdd8da 49.7% 50.3%,transparent 50.3%)}.bar em{display:block;height:14px;margin-top:4px}.bar span{text-align:right}.metric{color:#00776c;font:bold 27px Georgia}a{color:inherit}.tag{color:#08776d;font-weight:bold}footer p{font-size:14px} @media(max-width:800px){.grid{display:block}main,.wrap{padding:22px 12px}section{padding:16px}.grid>div+div{margin-top:20px}}@media print{body{background:white}button,input[type=range]{display:none}main,.wrap{padding:10px}section{padding:12px}.scroll{overflow:visible}th,td{padding:4px}*{print-color-adjust:exact}}
+</style>
+<header><div class="wrap"><div class="flex"><small>TREASURY MACRO LAB &nbsp; / &nbsp; 2005–2025</small><button onclick="window.print()">Print current view</button></div>
+<h1>What drove Treasury losses?</h1>
+<p>From 2022 to 2025 the curve strategy lost 9.01%, against 19.48% for the eight-year benchmark. Average maturity exposures explain 79% of the difference. The remaining 2.16 percentage points fall within statistical uncertainty.</p>
+<small>JOANNAHENRYDI  ·  V1.0.0  ·  SIMULATION &nbsp; / &nbsp; USD 100 MILLION INITIAL CAPITAL</small></div></header>
+<main>
+<section><h2>01 &nbsp; Yield curve explorer</h2><p>Federal Reserve GSW zero yields, continuously compounded. Choose two trading dates. The slider moves the focus date.</p>
+<div class="flex"><label>Focus <select id="focusDate"></select></label><label>Compare <select id="compare"></select></label><button id="shock">2022 sell-off</button><button id="last">Latest year</button></div>
+<input aria-label="Focus trading date" id="slider" type="range" min="0">
+<div id="curve"></div><div class="flex" id="curveStats"></div></section>
+<section><div class="flex"><h2>02 &nbsp; Portfolio P&amp;L</h2><label>Period <select id="year"></select></label><label>Book <select id="book"></select></label></div>
+<p>Each window starts at $100 million. Contributions in USD millions include compounding. The period and book controls apply to this section only.</p>
+<div class="grid"><div id="bars"></div><div><div id="total" class="metric"></div><div class="scroll" id="books"></div><p>Annualized Sharpe uses funded returns. Drawdown starts from opening wealth. Duration is the average in years.</p></div></div></section>
+<div class="flex" style="margin:24px 0"><h2>Conditional risk and hedging</h2><label>Sections 03 and 04 &nbsp; <select id="period"><option value="test">2022–2025</option><option value="walk">2005–2021</option></select></label></div>
+<section><h2>03 &nbsp; Survey regime heatmap</h2><p>Annualized arithmetic returns by SPF forecast state. Teal indicates gains and rust indicates losses. Active measures C less its static duration-matched portfolio.</p><div class="scroll" id="heat"></div><p id="sample"></p></section>
+<section><h2>04 &nbsp; Hedge frontier</h2><p>Strategy C with six overlays and an unhedged reference. The line connects observed choices with higher returns than every lower-volatility alternative. It does not model combinations. Select a row to inspect the exposure.</p>
+<div id="front"></div><div class="scroll" id="hedges"></div><p id="detail"></p></section>
+<section><div class="flex"><h2>05 &nbsp; Curve stress</h2><label>Snapshot book <select id="stressBook"></select></label></div><p>December 30, 2025 close. Instantaneous P&amp;L in USD millions per $100 million after entry costs. Each new hedge removes 25% of DV01.</p><div class="scroll" id="stress"></div><p>Two-year and ten-year shocks in bp, in column order: +100/+100, +25/+100, +100/+25, −100/−25 and −25/−100. The five-year shock interpolates between them.</p></section>
+</main><footer><div class="wrap"><small>RESEARCH NOTES</small><p>Benchmark = eight-year duration. A = trend, B = macro, C = curve, D = combined signal with a volatility cap. Long financing uses lagged DFF + 10 bp. Synthetic shorts earn DFF. Trades cost 1 bp of weight changes. Historical results omit live execution, margin and futures basis.</p><p>Sources: Federal Reserve GSW, FRED DFF and Philadelphia Fed SPF. Source files and methodology are in <a href="https://github.com/Joannahenrydi/treasury-macro-lab/blob/main/REPORT.md">the research report</a>. The dashboard runs offline.</p></div></footer>
+<script>
+const D=/*DATA*/;
+const el=id=>document.getElementById(id), val=id=>el(id).value, html=(id,v)=>el(id).innerHTML=v, fmt=(x,n=2)=>Number(x).toFixed(n), names=['Benchmark','A','B','C','D'],green='#08796e',rust='#ab502b',navy='#16394b';
+function opts(id,a,v){html(id,a.map(x=>'<option>'+x+'</option>').join(''));el(id).value=v}
+function table(id,head,rows){html(id,'<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>')}
+const svg=(s,h=265)=>'<svg viewBox="0 0 850 '+h+'" role="img">'+s+'</svg>',line=(x,y,a,b,c='#dfebeb')=>'<line x1="'+x+'" x2="'+a+'" y1="'+y+'" y2="'+b+'" stroke="'+c+'"/>',label=(x,y,t,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+t+'</text>',path=(p,c)=>'<polyline fill="none" stroke="'+c+'" stroke-width="3" points="'+p.join(' ')+'"/>',dot=(x,y,c,t)=>'<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+c+'"><title>'+t+'</title></circle>';
+const dates=D.dates,tenors=[1,2,3,5,7,10];
+for(const id of ['focusDate','compare'])opts(id,dates,dates.at(-1));
+el('slider').max=dates.length-1;
+function curve(){
+ let i=el('focusDate').selectedIndex,j=el('compare').selectedIndex,a=D.curve[i],b=D.curve[j];el('slider').value=i;
+ let lo=Math.floor(Math.min(...a,...b)*2)/2,hi=Math.ceil(Math.max(...a,...b)*2)/2+.1,x=t=>72+(t-1)*82,y=v=>215-176*(v-lo)/(hi-lo);
+ let s='';for(let k=0;k<=4;k++){let z=lo+(hi-lo)*k/4;s+=line(70,y(z),812,y(z))+label(60,y(z)+5,fmt(z)+'%','end')}
+ tenors.forEach(t=>s+=label(x(t),245,t+'Y'));
+ for(let [arr,col] of [[b,rust],[a,green]]){s+=path(arr.map((v,k)=>[x(tenors[k]),y(v)]),col);arr.forEach((v,k)=>s+=dot(x(tenors[k]),y(v),col,tenors[k]+'Y '+fmt(v,3)+'%'))}
+ html('curve',svg(s));html('curveStats','<b style="color:'+green+'">Focus '+dates[i]+'</b><b style="color:'+rust+'">Compare '+dates[j]+'</b><b>10Y change '+fmt(100*(a[5]-b[5]),1)+' bp</b><b>Focus 10Y − 2Y '+fmt(100*(a[5]-a[1]),1)+' bp</b>')}
+function year(y){for(let [id,z] of [['focusDate',y],['compare',y-1]])el(id).value=dates.filter(d=>d.startsWith(z)).at(-1);curve()}
+el('slider').oninput=()=>{el('focusDate').selectedIndex=+val('slider');curve()};el('last').onclick=()=>year(2025);el('shock').onclick=()=>year(2022);el('focusDate').onchange=el('compare').onchange=curve;year(2022);
+opts('year',['2022–2025','2005–2021',...Array.from({length:21},(_,i)=>2025-i)],2022);opts('book',names,'Benchmark');opts('stressBook',names,'C');
+function pnl(){let period=({'2022–2025':'test','2005–2021':'walk'})[val('year')]||val('year'),rows=D.results.filter(x=>x.period==period),r=rows.find(x=>x.book==val('book')),keys=['carry','roll','curve','convexity','hedge','funding','cost','residual'],max=Math.max(...keys.map(k=>Math.abs(r[k])));
+html('bars',keys.map(k=>{let v=r[k],w=48*Math.abs(v)/max;return '<div class="bar">'+k+'<i><em style="width:'+w+'%;margin-left:'+(v<0?50-w:50)+'%;background:'+(v<0?rust:green)+'"></em></i><span>'+fmt(v)+'</span></div>'}).join(''));
+html('total',r.book+' &nbsp; '+fmt(r['net%'])+'m USD');table('books',['Book','Net %','Sharpe','MDD %','Duration'],rows.map(x=>[x.book,...['net%','Sharpe','MDD%','duration'].map(k=>fmt(x[k]))]))}
+el('book').onchange=el('year').onchange=pnl;pnl();
+function shade(x){if(x==='')return '—';return '<div style="padding:5px;background:rgba('+(x<0?'190,90,38':'0,139,122')+','+Math.min(.48,Math.abs(x)*.065)+')">'+fmt(x)+'</div>'}
+let selected=1;
+function risk(){let p=val('period'),rows=D.regimes.filter(r=>r.period==p);
+table('heat',['Outlook','Days','Releases',...names,'Active'],rows.map(r=>[r.state,r.days,r.releases,...names.concat('active').map(k=>shade(r[k]))]));
+html('sample',p=='test'?'Only two states appeared. Four Slowdown releases fell below the five-release minimum for a comparison. Dashes indicate missing observations.':'No pairwise difference survived Holm correction. Survey releases can overlap in their forecast horizons.');
+let a=D.hedge_results.filter(r=>r.period==p),xs=a.map(r=>r.vol_pct),ys=a.map(r=>r.net_pct),lx=Math.min(...xs),ly=Math.min(...ys),dx=Math.max(...xs)-lx,dy=Math.max(...ys)-ly,X=v=>95+690*(v-lx)/dx,Y=v=>230-175*(v-ly)/dy;
+let s=label(8,19,'Total return (%)','start')+label(435,294,'Annual volatility (%)');
+for(let i=0;i<=4;i++){let x=lx+i*dx/4,y=ly+i*dy/4;s+=line(85,Y(y),807,Y(y))+label(76,Y(y)+5,fmt(y),'end')+label(X(x),257,fmt(x))}
+let best=-Infinity,points=[],ids=[];[...a].sort((u,v)=>u.vol_pct-v.vol_pct||v.net_pct-u.net_pct).forEach(r=>{if(r.net_pct>best){best=r.net_pct;points.push([X(r.vol_pct),Y(best)]);ids.push(r.method)}});s+=path(points,green);
+for(let i of [...a.keys(),selected]){let r=a[i];s+=dot(X(xs[i]),Y(ys[i]),i===selected?rust:navy,r.method+' '+fmt(ys[i])+'%')}
+s+=label(815,20,a[selected].method+'  /  '+fmt(ys[selected])+'%','end');html('front',svg(s,305));
+table('hedges',['Overlay','Return %','Vol %','ES %','MDD %','Fee bp/yr'],a.map((r,i)=>['<button data-index="'+i+'" style="color:'+(i===selected?rust:navy)+'">'+r.method+'</button>',...['net_pct','vol_pct','es_pct','mdd_pct','fee_bp'].map(k=>fmt(r[k],3))]));
+el('hedges').querySelectorAll('button').forEach(b=>b.onclick=()=>{selected=+b.dataset.index;risk()});
+let r=a[selected];html('detail','<b>'+r.method+'</b> averaged '+fmt(r.short_pct)+'% of NAV in shorts. At least one node was net short on '+fmt(r.negative_node_days_pct)+'% of days. Frontier choices: '+ids.join(', ')+'.')}
+el('period').onchange=risk;risk();
+function stress(){let a=D.stress.filter(r=>r.book==val('stressBook'));table('stress',['Overlay',...a.slice(0,5).map(r=>r.scenario)],[...new Set(a.map(r=>r.hedge))].map(h=>[h,...a.filter(r=>r.hedge==h).map(r=>shade(r.net/1e6))]))}
+el('stressBook').onchange=stress;stress();
+</script></html>
