@@ -1,7 +1,7 @@
 # Treasury Macro Lab
 **U.S. Treasury Portfolio · Macro Regimes, P&L Attribution and Dynamic Hedging**
 
-[中文研究报告](REPORT.md) · [Annual results](results.csv) · [Curve PCA](pca.csv) · [Survey vintages](survey.csv)
+[Research report](REPORT.md) · [Annual results](results.csv) · [Curve PCA](pca.csv) · [Survey vintages](survey.csv)
 
 How much of a funded Treasury loss comes from the curve, and what does reducing duration cost in a rally? Five systematic portfolios, 5,253 daily observations per book, USD 100m initial NAV. Public inputs and simulated positions only.
 
@@ -21,6 +21,7 @@ python inference.py
 python regimes.py
 python stress.py
 python stress_plot.py
+python optimize.py
 python -m unittest
 ```
 
@@ -49,3 +50,9 @@ Only two forecast states occurred in 2022–25. The smaller group contained four
 [Stress report](REPORT.md#stress) · [Snapshot](stress.csv) · [Historical distributions](stress_history.csv)
 
 ![Curve scenario P&L](stress.png)
+
+## Hedge optimization
+
+[Five objectives](REPORT.md#optimization) · [Results](hedge_results.csv) · [Daily positions](hedge_daily.csv) · [Final exposures](hedge_snapshot.csv) · [Optimizer](optimize.py)
+
+Each rule removes 25% of Strategy C's DV01. In 2022–25 the proportional hedge reduced annual volatility from 4.15% to 3.11%. Risk budgeting reached 3.10%. Minimax limited drawdown to 9.70% but left at least one maturity net short on 53% of days.

@@ -1,26 +1,30 @@
-# 美债亏损来自哪里？动态减久期能否改善结果？
+# What drove Treasury losses, and which hedges helped?
 
-**2022 年，8 年久期基准每 1 亿美元期初净值损失 1,631 万美元。** 曲线变动的一阶冲击损失 1,795 万，超过全年净亏损。零息应计增值贡献 264 万，滚降约 2 万，凸性贡献 50 万，融资消耗 153 万。按全年重新归一的净值计算，分项四舍五入。正凸性提供了缓冲，无法覆盖长久期敞口。
+**Duration exposure explains most of the curve strategy's advantage.** From 2022 through 2025, Strategy C lost 9.01% after financing and trading costs. The eight-year benchmark lost 19.48%. Matching C's average exposures at three maturities explains 8.32 of the 10.48 percentage points separating them. The remaining 2.16 points are too uncertain to establish repeatable timing skill.
 
-## 留出期 2022–2025
+[Portfolio design](#design) · [Funding](#funding) · [Timing tests](#inference) · [Survey regimes](#regimes) · [Stress tests](#stress) · [Hedge optimization](#optimization)
 
-下表为扣除融资和调仓成本后的模拟表现。收益、回撤及日 ES 单位为 %，换手为年化双边倍数。
+## Where the losses came from
 
-|策略|累计|年化|Sharpe|最大回撤|ES 97.5|换手|平均久期|
+In 2022 the benchmark lost **$16.31 million per $100 million of opening capital**. First-order yield changes cost $17.95 million. Accretion added $2.64 million, roll-down $0.02 million and convexity $0.50 million. Financing absorbed $1.53 million. The attribution resets capital at the start of the year. Rounding accounts for small differences.
+
+### Evaluation window, 2022–2025
+
+|Strategy|Total %|CAGR %|Sharpe|Max drawdown %|Daily ES %|Turnover|Duration|
 |---|---:|---:|---:|---:|---:|---:|---:|
-|固定久期|−19.48|−5.33|−0.59|−24.45|1.28|0|8.00|
-|A 趋势|−21.51|−5.93|−0.96|−22.73|1.25|28.79|5.16|
-|B 宏观|−14.51|−3.88|−0.46|−19.99|1.29|2.48|7.43|
-|C 曲线|−9.01|−2.35|−0.55|−12.95|0.69|10.27|3.83|
-|D 综合对冲|−12.90|−3.43|−0.65|−15.73|0.79|21.02|4.92|
+|Benchmark|−19.48|−5.33|−0.59|−24.45|1.28|0|8.00|
+|A Trend|−21.51|−5.93|−0.96|−22.73|1.25|28.79|5.16|
+|B Macro|−14.51|−3.88|−0.46|−19.99|1.29|2.48|7.43|
+|C Curve|−9.01|−2.35|−0.55|−12.95|0.69|10.27|3.83|
+|D Combined|−12.90|−3.43|−0.65|−15.73|0.79|21.02|4.92|
 
-**五组均亏损。** C 比基准少亏 10.48 个百分点，但平均久期也少了 4.17 年。缺少同久期对照，不能将差额全部归功于择时。D 的空头贡献 2.64 个百分点，整体交易成本消耗 0.74 个百分点。D 回撤缩小，Sharpe 却低于基准。各组年化多头融资支出均为 4.16%，空头利息计入 hedge。
+All five books lost money. D cut drawdown relative to the benchmark, but its Sharpe ratio fell. Its short overlay contributed 2.64 points and total trading costs consumed 0.74 points. Annualized long financing averaged 4.16% across books. Short cash income is included in hedge P&L.
 
-![分期净值](wealth.png)
+![Funded wealth by window](wealth.png)
 
-## 风险控制的机会成本
+### What protection cost during rallies
 
-|自然年净收益 %|基准|A|B|C|D|
+|Calendar return %|Benchmark|A|B|C|D|
 |---|---:|---:|---:|---:|---:|
 |2008|17.18|9.33|16.12|20.27|9.32|
 |2013|−6.30|−5.31|−3.81|−4.81|−4.49|
@@ -28,50 +32,57 @@
 |2022|−16.31|−11.41|−10.40|−8.96|−9.72|
 |2023|−1.39|−2.93|−1.29|−0.43|−1.12|
 
-D 在 2022 年少亏 6.59 个百分点，2008 年则少赚 7.86 个百分点。全年回报不能隔离危机窗口。2005–2021 年基准和 D 年化分别为 3.91% 和 2.75%，Sharpe 分别为 0.59 和 0.63。历史结果支持把 D 作为降低回撤的候选，未显示稳定超额收益。
+D saved 6.59 points in 2022 but gave up 7.86 in 2008. Calendar returns include days outside each crisis. Over 2005–21 the benchmark and D earned annualized returns of 3.91% and 2.75%, with Sharpe ratios of 0.59 and 0.63. [All years and attribution](results.csv)
 
-## 可复核的研究设计
+<a name="design"></a>
+## Portfolio design and data
 
-- 2000 年开始预热，2005 年开始计分。逐日向前更新，规则在首次查看绩效前固定。2022–2025 单独评价，历史事件已知，仍需未来数据验证。每年用上年末以前的 1、2、5、10 年零息利率日变化协方差做 PCA，载荷与解释比例见 pca.csv。特征向量符号任意，PCA 仅作诊断。
-- [美联储 GSW](https://www.federalreserve.gov/data/nominal-yield-curve.htm) 连续复利零息曲线。以 2、5、10 年中相邻两点按市值线性配出目标久期。每日重置恒定期限。经过 Δ 年，旧债剩余期限 u=T−Δ，利率按期限线性插值。完整收益为 exp(Ty旧(T)−uy新(u))−1。先锁定原利率计算应计，再按旧曲线滚降，随后按滚降后价格拆分 −uΔy 和 (uΔy)²/2，余项单列。KRD 为期初节点净权重乘期限。
-- 独立压力例采用久期 8、凸性 75，DV01 为 8 万美元。上移 50bp 的二阶估算为 −400 万加 9.375 万，即 −390.625 万美元。回测基准为 40% 五年和 60% 十年，凸性为 70，按完整重估记账。
-- [费城联储 SPF](https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/median-forecasts) 共 104 期调查，按[发布日期](https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/survey-of-professional-forecasters/spf-release-dates.txt)向后沿用。2 和 6 分别表示当季和四季后预测。信号当日收盘形成，下一交易日收盘执行，再下一交易日首次计收益。使用归档预测，未使用事后修订的宏观实际值。GSW 与 [DFF](https://fred.stlouisfed.org/series/DFF) 为当前下载版本，无法排除历史修订及发布延迟。
-- A 取十年利率过去 63 日变动的反向符号。B 取失业率预期上升、四季后 CPI 年化通胀低于 2.5%、短券利率预期下降三个方向符号的均值。C 对十年减两年、十年减四季后短券预测分别做扩展窗口标准化，至少 756 日，各截断至 ±2 后相加除以 4。后者含政策预期，不能当作 ACM 期限溢价。
-- A/B/C 久期为 6 加 4 倍信号。D 用三信号均值，再卖空合成十年零息债，将净久期限制在 6% 除以十年利率过去 63 日变动的年化标准差以内。只约束平行风险，未模拟期货基差、最便宜可交割券、换月或保证金。
-- 按净值等额融资，多头以滞后一个观测日的 DFF 加 10bp 按 ACT/365 计费，空头资金按 DFF 收息。每日目标权重绝对变化及建仓按每美元 1bp 收费。未计恒定期限滚动、权重漂移和借券摩擦，成本偏低。结果为融资后损益相对风险资本的回报。252 日年化，Sharpe 以融资后日收益均值除标准差乘 √252，ES 为最差 2.5% 日收益的平均损失。results.csv 的 carry 至 cost 为期初净值百分点贡献，fund% 为年化支出。
+We start with $100 million in simulated capital. Data from 2000 onward warm up the signals. Daily evaluation covers 5,253 observations in 2005–25. The initial study reserved 2022–25 for evaluation. Subsequent analyses reuse this history and are exploratory. Prospective validation remains outstanding.
+
+**Pricing.** We interpolate continuously compounded [Federal Reserve GSW zero yields](https://www.federalreserve.gov/data/nominal-yield-curve.htm) linearly in maturity. Adjacent 2Y, 5Y and 10Y nodes receive market weights that deliver target duration. For remaining maturity u = T − Δ, the return is exp(T × old yield at T − u × new yield at u) − 1. We first accrue at the original yield, then roll along the old curve. On that rolled value, the first two price terms are −uΔy and (uΔy)²/2. Higher orders enter the residual. Opening net weight times maturity gives key rate duration (KRD).
+
+For an illustrative $100 million book with duration 8 and convexity 75, DV01 is $80,000 per bp. A 50 bp rise gives −$4 million plus $93,750, or −$3,906,250. The actual benchmark holds 40% in 5Y and 60% in 10Y zeroes. Its convexity is 70 and the engine reprices it fully.
+
+**Information set.** We use 104 archived [Philadelphia Fed SPF surveys](https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/median-forecasts) from their [publication dates](https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/survey-of-professional-forecasters/spf-release-dates.txt). Columns ending in 2 and 6 refer to the current quarter and four quarters ahead. A signal at close t trades at close t+1 and first contributes to the return dated t+2. GSW and [effective federal funds rates](https://fred.stlouisfed.org/series/DFF) use downloaded vintages, so revisions and publication delays remain a limitation. [Annual PCA](pca.csv) fits changes in 1Y, 2Y, 5Y and 10Y yields through the prior December. Component signs are arbitrary. PCA is diagnostic only.
+
+**Allocation.** A, B and C target six years plus four times their signal.
+
+- A takes the negative sign of the 63-session change in the 10Y yield.
+- B averages three signs. Higher projected unemployment, four-quarter-ahead CPI inflation below 2.5%, and lower projected bill rates each favor duration.
+- C standardizes the 10Y minus 2Y yield and the 10Y yield minus the four-quarter-ahead bill forecast using expanding windows of at least 756 observations. Clip each z-score to ±2 and divide their sum by four. The second spread includes policy expectations and cannot isolate an ACM term premium.
+- D applies the same duration mapping to the mean signal, then shorts synthetic 10Y zeroes to cap duration at 6% divided by annualized 63-session volatility of daily 10Y yield changes. This cap addresses parallel risk.
+
+**Costs and metrics.** Long exposure costs prior-observation DFF plus 10 bp on ACT/365. Short proceeds earn DFF. Initial purchases and absolute changes in target weights cost 1 bp per dollar. Constant-maturity rolls, drift, security borrowing, margin and futures basis are omitted. Returns measure funded P&L on risk capital. Annualization uses 252 sessions. Sharpe uses the funded daily mean divided by daily volatility times √252. ES is mean loss in the worst 2.5% of days. Turnover counts both sides. In results.csv, carry through cost are contributions in percentage points of starting capital and fund% is annualized financing expense.
 
 <a name="funding"></a>
-## 融资与久期复核｜2022–2025
+## Funding and duration matching
 
-**C 的相对优势约 79% 可由平均期限配置解释。** 从 8 年基准出发，改为持有 C 的平均节点权重，累计收益从 −19.485% 升至 −11.168%。再改用 C 的每日实际模拟权重，收益升至 −9.005%。按未舍入值计算，两步分别贡献 8.316 和 2.163 个百分点。
-
-|组合|平均久期（年）|静态匹配收益 %|动态减静态（百分点）|固定融资盈亏平衡 %|相对 DFF 盈亏平衡 bp|
+|Book|Mean duration|Matched return %|Active gap (pp)|Flat break-even %|Spread vs DFF (bp)|
 |---|---:|---:|---:|---:|---:|
-|基准|8.00|−19.48|0.00|−1.30|−531|
+|Benchmark|8.00|−19.48|0.00|−1.30|−531|
 |A|5.16|−13.59|−7.92|−1.93|−595|
 |B|7.43|−18.31|+3.79|0.20|−382|
 |C|3.83|−11.17|+2.16|1.76|−226|
 |D|4.92|−13.25|+0.35|0.67|−335|
 
-B 的动态差额最大，C 的绝对亏损最小。D 的动态差额只有 0.35 个百分点，执行摩擦会影响结论。此前已经观察过留出期，本节是事后诊断，未做显著性检验。
+C's static comparator lost 11.168%. The gap from the benchmark to that comparator was 8.316 points, about 79% of the total advantage. C added another 2.163 points after costs. B had the largest active gap. D added only 0.35 points, leaving little room for additional friction.
 
-### 两种对照回答不同问题
+[Matched controls](controls.csv) hold each window's average net node weights and average short fraction constant. This matches average KRD at each maturity. The static book pays initial entry costs only at inception. Each window starts at unit wealth with existing positions carried in. The active gap includes compounding, timing and costs. The reported cost drag is a separate counterfactual and should not be subtracted again.
 
-1. [平均敞口匹配](controls.csv) 在每段内分别求 2、5、10 年净权重及空头比例的交易日均值，维持恒定权重。这样同时匹配了平均久期和平均关键利率久期。逐日匹配全部节点会直接复制策略，无法分辨调仓效果。静态组合沿用原成本模型，仅在样本首次建仓收费。各窗口视为已持有组合，按窗口首日重新归一净值。exposure_pp 为静态减基准，active_pp 为策略减静态，包含权重调整、复利路径与交易成本。cost_drag_pp 为取消策略交易费后增加的累计收益，不能再从差额中扣除。
-2. [事前可确定的权重](frozen.csv) 仅取 2005–2021 年均值并延续至 2025 年。C 的固定对照久期 5.61 年，累计 −14.77%，动态组合高出 5.77 个百分点。该差额包含跨时期久期下调，不能全部视为择时贡献。两种差额不可相加。
+[Pre-2022 weights](frozen.csv) use 2005–21 averages throughout 2022–25. C's frozen comparator had duration 5.61 and lost 14.77%. The 5.77-point dynamic advantage includes the change in average duration between windows. It overlaps with the earlier comparison.
 
-### 融资敏感性与盈亏平衡
+### Financing sensitivity
 
-[全部 805 个情景](funding.csv) 覆盖五个组合、21 个自然年和两个长窗口。固定原仓位、交易成本及空头收息，单独调整多头借入利差。下表每列为相对 DFF 的总利差，原设定为 +10bp。
+The [805 scenarios](funding.csv) vary only the long borrowing spread. Short income and trades remain fixed. Columns show total spreads relative to DFF. The original assumption is +10 bp.
 
-|C 累计口径|−50bp|0bp|+10bp|+25bp|+50bp|+100bp|+200bp|
+|C vs DFF|−50bp|0bp|+10bp|+25bp|+50bp|+100bp|+200bp|
 |---|---:|---:|---:|---:|---:|---:|---:|
-|净收益 %|−6.79|−8.64|−9.01|−9.55|−10.45|−12.23|−15.67|
-|最大回撤 %|−11.35|−12.69|−12.95|−13.35|−14.00|−15.30|−17.84|
+|Net %|−6.79|−8.64|−9.01|−9.55|−10.45|−12.23|−15.67|
+|Max drawdown %|−11.35|−12.69|−12.95|−13.35|−14.00|−15.30|−17.84|
 
-将每日扣费后、多头融资前的回报记为 g，计息天数除以 365 记为 Δ。用二分法使 ∏(1+g−fΔ)=1。固定年利率口径求常数 f，浮动口径令 f 等于滞后 DFF 加固定利差，求该利差。两者是替代方案。负阈值表示零融资利率仍不足以保本，或浮动利率需要低于 DFF。结果只适用于给定历史路径，不代表可获得的报价。
+For daily returns g after fees but before long financing, solve ∏(1 + g − fΔ) = 1 by bisection using ACT/365 fractions Δ. Solve separately for constant f and for a constant spread over lagged DFF. A negative flat threshold means even zero-cost borrowing leaves a loss. These are historical break-even levels, not market quotes.
 
-|C 所处年份|实际模拟净收益 %|固定融资保本年利率 %|
+|Year|C net %|Break-even annual rate %|
 |---|---:|---:|
 |2008|20.27|20.45|
 |2013|−4.81|−4.72|
@@ -79,103 +90,120 @@ B 的动态差额最大，C 的绝对亏损最小。D 的动态差额只有 0.35
 |2022|−8.96|−7.63|
 |2023|−0.43|4.69|
 
-2022 年即使借款免费也会亏损。2023 年固定融资利率若低于 4.69% 则能盈利。两年都录得负收益，但降低融资成本对后者更可能改变盈亏方向。
+Free borrowing would still have left C underwater in 2022. In 2023 a fixed rate below 4.69% would have produced a gain.
 
 <a name="inference"></a>
-## 统计检验｜曲线策略的主动收益能否重复？
+## Can the timing premium be repeated?
 
-**现有数据不足以确认 C 具有稳定择时能力。** 在 2022–2025 年的 998 个交易日里，相对平均关键利率久期匹配组合，C 累计多赚 2.16 个百分点。按 21 日分块，95% 区间从少赚 1.84 个百分点到多赚 5.92 个百分点。样本同时容许有经济意义的正负结果。
-
-### 估计对象与检验结果
-
-|时期|累计净收益差（百分点）|95% 分块区间（百分点）|主动日均收益年化|均值双侧 p|年化回归截距及 95% 区间|截距双侧 p|
+|Period|Gap (pp)|95% interval (pp)|Annual mean|Mean p|Annual intercept [95% CI]|Intercept p|
 |---|---:|---:|---:|---:|---:|---:|
 |2005–2021|+23.82|[−4.27, 74.41]|+0.89%|0.101|+0.82% [−0.09%, 1.73%]|0.078|
 |2022–2025|+2.16|[−1.84, 5.92]|+0.60%|0.279|+0.49% [−0.59%, 1.58%]|0.372|
 
-表中用约一个交易月（21 日）作为展示口径。累计差是两条复利净值的终值之差。均值和截距按日估计后乘 252，不能从累计差直接相减。后期加入利率因子后，年化均值与截距相差约 0.11 个百分点。回归 R² 为 8.14%，度量日主动收益波动中模型解释的比例，不能解释成利润贡献比例。
+The 998 later observations support outcomes ranging from a 1.84-point shortfall to a 5.92-point gain at the 21-session block length. The cumulative gap compares terminal wealth. Daily means and intercepts are annualized arithmetically. The later regression explains 8.14% of daily active return variance. Its intercept is about 0.11 percentage points below the annualized active mean.
 
-### 分块与模型敏感性
+### Sensitivity to block length and HAC lag, 2022–25
 
-|2022–2025 分块或滞后天数|累计差的 95% 区间（百分点）|均值双侧 p|年化截距 95% 区间|截距双侧 p|
+|Days|95% gap interval (pp)|Mean p|Annual intercept 95% CI|Intercept p|
 |---|---:|---:|---:|---:|
 |5|[−2.14, 6.41]|0.311|[−0.66%, 1.65%]|0.404|
 |21|[−1.84, 5.92]|0.279|[−0.59%, 1.58%]|0.372|
 |63|[−1.33, 5.76]|0.238|[−0.56%, 1.55%]|0.361|
 
-- [循环分块 Bootstrap](bootstrap.csv) 对每个时期、每种长度抽样 10,000 次。随机起点，连续取日，末端循环，拼到原样本长度。同步抽取净收益、权重、各节点回报和融资费用，每次重新估计静态平均权重。累计差取 2.5% 和 97.5% 分位点。均值 p 值比较重抽均值偏离原均值的绝对值与原均值绝对值，加一修正。检验对象是日均主动收益为零。
-- [三因子回归](regression.csv) 因变量为 C 减静态对照的每日净收益（bp）。取 2、5、10 年零息利率日变化（bp），水平为三者均值，斜率为十年减两年，曲率为两倍五年减两年再减十年。OLS 含常数项，用 Bartlett 权重的 Newey–West 标准误、有限样本 n/(n−k) 修正和正态近似。固定负载只控制线性暴露。标准误以已估计的匹配组合为条件。
-- 两段历史都已查看，C 也是观察表现后选出的策略。结果未校正策略筛选。分块保留块内相关性，未在拼接处重新生成信号和交易，也无法保证不同宏观阶段可互换。下一次独立检验应锁定规则，使用未参与研究的新数据。在此之前，风险预算不宜预先计入正择时收益。
+[Bootstrap](bootstrap.csv) uses 10,000 circular draws per window and block length. We jointly sample returns, weights, node returns and funding, re-estimating the static weights on each draw. The interval uses the 2.5th and 97.5th percentiles of the compounded gap. The two-sided mean test compares absolute centered bootstrap deviations with the absolute observed daily mean, using a plus-one correction.
+
+[Factor regressions](regression.csv) explain C minus the matched return in daily bp. Level is the mean change across 2Y, 5Y and 10Y yields. Slope is the change in 10Y minus 2Y. Curvature is the change in twice 5Y minus 2Y and 10Y. OLS uses an intercept, Bartlett Newey–West errors, n/(n−k) correction and normal inference conditional on the fitted control. Static betas capture linear exposures only.
+
+We chose C after seeing historical results. These tests do not correct for strategy selection. Block boundaries do not regenerate trades, and regimes may not be exchangeable. Do not budget positive timing returns on this evidence alone.
 
 <a name="regimes"></a>
-## 宏观状态与久期择时｜主动收益集中在哪些时期？
+## Does the survey outlook matter?
 
-**2022–2025 年，C 相对匹配组合的累计优势全部来自预期通胀回落、增长加快的交易日。** 这些交易日贡献 +2.993 个百分点，其余交易日抵消 0.830 个百分点，合计 +2.163 个百分点。即使在相对表现较好的组内，C 自身的年化算术收益仍为 −1.65%，匹配组合为 −2.71%。
-
-|调查预测方向|交易日|调查期数|连续区间数|C 年化主动收益|累计差贡献（百分点）|
+|2022–25 outlook|Days|Releases|Spells|Annual active mean|Gap contribution (pp)|
 |---|---:|---:|---:|---:|---:|
-|通胀不升、增长加快|781|13|2|+1.056%|+2.993|
-|通胀上升、增长加快|0|0|0|—|—|
-|通胀上升、增长不加快|0|0|0|—|—|
-|通胀不升、增长不加快|217|4|2|−1.035%|−0.830|
+|Goldilocks|781|13|2|+1.056%|+2.993|
+|Reflation|0|0|0|—|—|
+|Stagflation|0|0|0|—|—|
+|Slowdown|217|4|2|−1.035%|−0.830|
 
-两个有数据的组都只有两段连续时期。年化主动收益相差 2.09 个百分点，但增长放缓组仅覆盖 4 期调查，低于[预设门槛](REGIME_PLAN.md)。后期六组比较均跳过，空白表示无法检验。调查期数包含窗口开始时仍有效的上年调查，相邻预测有重叠，不能视作独立样本。
+All of C's later advantage arose during forecasts of faster growth and non-rising inflation. C still earned an annualized arithmetic −1.65% in that group versus −2.71% for its control. The annualized active means differed by 2.09 points across observed groups, but Slowdown had just four releases. All six later comparisons failed the [minimum sample rule](REGIME_PLAN.md). Blanks indicate unavailable tests. Counts include the prior year's release in force at the start of the window. Forecasts overlap.
 
-### 较早时期能提供多少证据？
-
-|2005–2021 年预测状态|调查期数|连续区间数|C 年化主动收益|
+|2005–21 outlook|Releases|Spells|Annual active mean|
 |---|---:|---:|---:|
-|Goldilocks 通胀不升、增长加快|14|6|+0.851%|
-|Reflation 通胀上升、增长加快|21|11|+0.876%|
-|Stagflation 通胀上升、增长不加快|20|9|+1.520%|
-|Slowdown 通胀不升、增长不加快|14|4|+0.013%|
+|Goldilocks|14|6|+0.851%|
+|Reflation|21|11|+0.876%|
+|Stagflation|20|9|+1.520%|
+|Slowdown|14|4|+0.013%|
 
-最大差异出现在 Stagflation 与 Slowdown 之间，年化差 1.507 个百分点，双侧原始 p 为 0.236。六组比较的 Holm 校正 p 均为 1.000。现有证据不足以支持按状态开关策略，原组合与仓位规则保持不变。
+The largest earlier contrast was Stagflation minus Slowdown at 1.507 points per year, with raw p = 0.236. All six adjusted p-values were 1.000. We kept the trading rules unchanged.
 
-### 状态定义与复核
+[Survey calendar](regime_calendar.csv) compares fourth versus first future quarter CPI forecasts (CPI6 against CPI3) and annualized real GDP growth implied by median levels, using (RGDP6/RGDP5)⁴ − 1 and (RGDP3/RGDP2)⁴ − 1. Ties count as non-rising. Rising growth with non-rising or rising inflation maps to Goldilocks or Reflation. Non-rising growth with rising or non-rising inflation maps to Stagflation or Slowdown. These are forecast directions. In November 2025, for example, projected inflation eased from 2.6% to 2.5% while growth rose from 1.57% to 1.69%. We carry releases forward with the same two-observation delay.
 
-- [逐期输入](regime_calendar.csv) 来自同一份 SPF 调查。比较未来第 4 季和第 1 季的 CPI 通胀预测（CPI6 与 CPI3）及实际 GDP 增速。后者以预测水平中位数的相邻季度比值 RGDP6/RGDP5 和 RGDP3/RGDP2 各自取四次方减一。相等归入不升。标签描述预测期限之间的方向，无需实际通胀为负或 GDP 收缩。例如 2025 年 11 月调查的 CPI 从 2.6% 降到 2.5%，隐含年化增长从 1.57% 升到 1.69%。按发布日向后沿用，滞后两个曲线观测日计入收益。
-- [五组合分组表](regimes.csv) 的策略列、matched、active 均为日均收益乘 252，以百分数表示。每个大窗口只拟合一次平均关键利率久期对照，不按状态重配。gap_contribution_pp 将两条净值差的每日变化按状态求和，包含历史复利路径。该列为分组后追加的描述性归因。
-- [两两比较](contrasts.csv) 检验两状态的平均主动收益是否相等。按调查发布日期汇总各组去均值后除以组内天数的有符号差异，采用滞后一期的 Bartlett HAC 标准误和双侧正态近似。每侧至少 5 期，两个窗口共 12 项统一 Holm 校正，跳过项按 p=1 占位。短样本近似、事后匹配及已看过历史的策略选择均限制推断。
+[Conditional results](regimes.csv) use one matched portfolio per window. Contributions sum daily changes in the wealth gap, preserving compounding. [Pairwise tests](contrasts.csv) aggregate signed, demeaned daily scores divided by group size at each release. We use one-release Bartlett HAC errors, a two-sided normal approximation, at least five releases per side and Holm correction across twelve slots, assigning skipped tests p = 1 internally. Sparse histories and prior strategy selection limit inference.
 
 <a name="stress"></a>
-## 曲线压力测试｜相同的 DV01 降幅，承担了哪些不同风险？
+## Curve shocks and hedge trade-offs
 
-**若目标是在两种非平行上行情景中压低较大的那笔损失，C 在本次比较中以按比例减仓表现最好。** 两种情景中较大的亏损为 256.55 万美元，单独对冲 5 年端为 263.12 万。若只担心长端主导的熊陡，10 年空头保护更强，但会把该节点从净多翻为净空。
+![Equal DV01 reductions under five shocks](stress.png)
 
-![等额 DV01 对冲比较](stress.png)
+The snapshot uses opening weights for the return dated December 31, 2025, measured at the December 30 close. Each book has $100 million of capital. P&L below is in USD millions before any new hedge. D retains its existing overlay.
 
-### 五个组合的初始风险
-
-下表使用 2025 年 12 月 31 日收益对应的期初持仓（12 月 30 日收盘），均归一至 1 亿美元净值，单位为百万美元。保留 D 原有对冲，不加新空头。正数为盈利。
-
-|组合|平行上移|熊陡|熊平|牛陡|牛平|
+|Book|Parallel up|Bear steepener|Bear flattener|Bull steepener|Bull flattener|
 |---|---:|---:|---:|---:|---:|
-|基准|−7.66|−6.76|−2.89|+2.98|+7.39|
+|Benchmark|−7.66|−6.76|−2.89|+2.98|+7.39|
 |A|−9.52|−9.52|−2.47|+2.53|+10.52|
 |B|−7.04|−5.84|−3.03|+3.13|+6.34|
 |C|−5.37|−3.35|−3.42|+3.54|+3.52|
 |D|−7.31|−6.24|−2.97|+3.07|+6.79|
 
-2 年和 10 年节点冲击按列依次为 (+100,+100)、(+25,+100)、(+100,+25)、(−100,−25)、(−25,−100) bp。5 年端按期限线性插值，依次为 +100、+53.125、+71.875、−71.875、−53.125 bp。
+The 2Y and 10Y shocks in column order are (+100,+100), (+25,+100), (+100,+25), (−100,−25) and (−25,−100) bp. Linear interpolation gives 5Y changes of +100, +53.125, +71.875, −71.875 and −53.125 bp.
 
-C 的 DV01 为 55,308 美元/bp。平行上移 100bp 时，一阶损益 −553.08 万美元，凸性 +16.48 万，高阶项 −0.36 万。逐节点完整重估为 5 年端 −435.93 万、10 年端 −101.03 万。2 年端无持仓。
+C's DV01 was $55,308 per bp. A parallel 100 bp rise produced −$5.531 million from duration, +$164,814 from convexity and −$3,565 from higher orders. Full losses were $4.359 million at 5Y and $1.010 million at 10Y. No exposure sat at 2Y.
 
-### 对冲的代价
+### The price of protection
 
-每种新增空头减少 13,827 美元/bp。下表为 C 相对不新增对冲时的净损益变化，均为万美元。最后两栏负值表示利率下行时少赚。
+Each overlay removes $13,827 per bp. All dollar columns below use units of $10,000. Scenario entries show changes in P&L relative to C after opening costs. Negative numbers measure gains surrendered in a rally.
 
-|空头|新增空头市值|熊陡|熊平|牛陡|牛平|
+|Short|Market value|Bear steepener|Bear flattener|Bull steepener|Bull flattener|
 |---|---:|---:|---:|---:|---:|
-|2 年|6,914|+33.79|+136.21|−140.35|−35.35|
-|5 年|2,765|+72.21|+97.34|−101.47|−74.72|
-|10 年|1,383|+131.44|+34.00|−35.14|−145.56|
-|各节点按比例|2,500|+83.58|+85.18|−88.73|−88.32|
+|2Y|6,914|+33.79|+136.21|−140.35|−35.35|
+|5Y|2,765|+72.21|+97.34|−101.47|−74.72|
+|10Y|1,383|+131.44|+34.00|−35.14|−145.56|
+|Pro rata|2,500|+83.58|+85.18|−88.73|−88.32|
 
-2 年空头形成 −13,827 美元/bp 的短端敞口，10 年空头令长端剩余 −3,210 美元/bp。若希望保留原期限结构，按比例对冲能避免节点方向反转。若将平行上移也纳入最坏损失比较，C 的 2 年空头损失最小（400.75 万美元），但需要最大的空头市值。结论取决于风险目标。
+A 2Y hedge creates −$13,827 per bp at the short end. The 10Y hedge takes that node to −$3,210 per bp. Pro rata scaling preserves the original curve profile and limits the larger of the two bearish twist losses to $2.566 million. A 10Y short offers the strongest bear-steepener protection. Including the parallel scenario favors the 2Y short on maximum loss, but it needs the most capital in short positions.
 
-### 历史持仓复核
+[Historical shocks](stress_history.csv) apply each shock separately to 5,253 opening portfolios. For C in 2022–25, the median bear-steepener loss was $1.703 million and the largest was $3.629 million. With a 10Y hedge these fell to $0.823 million and $2.267 million. The distribution reflects changing exposures, not scenario probabilities.
 
-[历史分布](stress_history.csv) 将相同冲击分别施加于 5,253 日的各组合期初敞口。2022–2025 年 C 的 998 个持仓日中，熊陡模拟损益中位数为 −170.29 万美元，最差为 −362.91 万。加 10 年空头后分别为 −82.31 万和 −226.71 万。这里的分位数描述持仓变化，不能用作冲击发生概率或实际历史回撤。
+[Node detail](stress.csv) recovers market weights as KRD divided by maturity T. Dollar P&L is market value times [exp(−TΔy) − 1]. Net P&L deducts 1 bp of new short market value. The shocks are instantaneous and exclude financing, margin and borrow constraints.
 
-[明细](stress.csv) 按期限 T 以 KRD/T 还原净市值权重，完整节点损益为市值乘 exp(−T×利率变化)−1，其中先对指数值减一再乘市值。exact 为费前合计，net 扣除新增合成空头市值的 1bp，change_vs_none 对比原持仓。瞬时冲击不计时间流逝、融资、保证金与借券限制。25% 为统一比较尺度，未优化对冲比例，未模拟真实期货成交。
+<a name="optimization"></a>
+## Can optimization improve on proportional hedging?
+
+**The simple hedge captured most of the volatility reduction.** In 2022–25 proportional hedging reduced C's annualized volatility from 4.146% to 3.109%. The lowest realized volatility, 3.098% under the risk budget, improved on that by just 0.012 percentage points using unrounded data. Minimax delivered the smallest drawdown and loss, but required average shorts of almost 48% of capital and created a net short at one or more nodes on 53% of days.
+
+|Overlay on C|Total return %|Annual vol %|Daily ES %|Max drawdown %|Annual hedge fee (bp)|Mean short % of NAV|Days with a net short node %|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|None|−9.005|4.146|0.692|−12.951|0.00|0.00|0.0|
+|Pro rata|−7.056|3.109|0.519|−10.061|2.57|25.00|0.0|
+|Minimum variance|−7.163|3.118|0.523|−10.192|2.44|24.80|3.0|
+|Minimum CVaR|−6.751|3.123|0.519|−9.794|3.17|28.73|3.5|
+|Minimax|−6.312|3.196|0.522|−9.700|2.12|47.93|53.0|
+|Cost aware|−7.076|3.124|0.524|−10.109|1.44|24.29|11.3|
+|Risk budget|−7.045|3.098|0.519|−10.078|2.82|23.64|0.0|
+
+The cost-aware rule cut annual hedge fees by 1.13 bp versus proportional hedging. During 2005–21 C gained 81.61% without protection, compared with 55.65% pro rata and 54.50% under minimax. Minimax also incurred 15.17 bp of annual hedge fees in that earlier window. A choice based only on the later drawdown would miss the cost of protection during rallies.
+
+### Daily selection and execution
+
+For each return dated t, the existing C weights are known at t−2. We estimate risk from 252 daily node returns through t−2, net of cash interest, and trade at the t−1 close. All overlays remove 25% of opening DV01. Pro rata shorts one quarter of each position. The other rules exhaustively evaluate 66 ways of splitting the DV01 reduction across 2Y, 5Y and 10Y in ten-percentage-point steps. Divide each assigned duration reduction by its maturity to obtain a positive short market weight. Grid optima are conditional on this resolution. Net short nodes are permitted. No gross leverage cap is imposed.
+
+- **Minimum variance** minimizes estimated daily variance of net positions.
+- **Minimum CVaR** minimizes the empirical mean loss in the worst 2.5% of the estimation sample, weighting the seventh loss by 0.3 for 252 days.
+- **Minimax** minimizes the largest instantaneous loss across all five shocks before trading costs. The parallel increase can dominate this objective.
+- **Cost aware** minimizes estimated daily standard deviation plus one day's rebalancing expense, using a unit penalty on fees.
+- **Risk budget** minimizes squared deviations of the three signed variance shares from one third each. For net weights v and covariance S, node i contributes vᵢ(Sv)ᵢ divided by vᵀSv. Equal contributions need not be attainable.
+
+The [daily ledger](hedge_daily.csv) starts from C's funded net return, subtracts short positions times node returns in excess of lagged DFF cash interest, then deducts 1 bp of absolute short weight changes including entry. We carry positions across the window boundary. The [comparison](hedge_results.csv) reports annualized hedge turnover, incremental fees and realized daily ES using the same quantile convention as the original study. The [final snapshot](hedge_snapshot.csv) shows short weights as fractions of NAV, remaining DV01 in USD per bp on $100 million, and instantaneous scenario returns in percent before new fees. Unlike the one-off stress comparison, the daily ledger pays only for changes in existing hedges.
+
+On the final date, four rules selected a 5Y short worth 27.65% of NAV. Minimax selected a 2Y short worth 69.14%. This is a historical simulation using synthetic zeroes. The exercise reuses known periods, omits execution constraints and provides no evidence of live trading performance.
