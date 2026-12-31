@@ -17,6 +17,7 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 python research.py
 python financing.py
+python inference.py
 python -m unittest
 ```
 
@@ -29,3 +30,7 @@ Research simulation only. No executable quotes or futures fills.
 [Research note](REPORT.md#funding) · [Matched exposures and break-even rates](controls.csv) · [Pre-2022 weights](frozen.csv) · [Funding scenarios](funding.csv)
 
 Over 2022–25, C gained 10.48 percentage points relative to the eight-year benchmark. A static portfolio with C's realized average key rate durations accounted for 8.32 points. The remaining 2.16 points include trading costs and compounding. These are retrospective diagnostics on an already examined sample.
+
+## Is the timing premium repeatable?
+
+The 2022–25 cumulative gap of +2.16 percentage points has a 95% circular block bootstrap interval of −1.84 to +5.92 points (21 sessions). The annualized three-factor intercept was +0.49% (HAC p = 0.372). Neither result establishes repeatable timing skill. [Methods](REPORT.md#inference) · [Bootstrap](bootstrap.csv) · [Regression](regression.csv)
