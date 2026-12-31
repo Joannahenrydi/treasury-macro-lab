@@ -99,9 +99,7 @@ def signals(y, s):
     return d.shift(2), hedge.shift(2)
 
 
-def run():
-    y, r, s = inputs()
-    d, h = signals(y, s)
+def reprice(y):
     t = np.array([2.0, 5.0, 10.0])
     dt = y.index.to_series().diff().dt.days / 365
     u = t - dt.values[:, None]
@@ -122,6 +120,13 @@ def run():
         convexity=flat * shock**2 / 2,
     )
     parts["residual"] = total - sum(parts.values())
+    return t, dt, total, parts
+
+
+def run():
+    y, r, s = inputs()
+    d, h = signals(y, s)
+    t, dt, total, parts = reprice(y)
     rows = []
     for year in range(2005, 2026):
         train = y.loc[: str(year - 1)].diff().dropna()

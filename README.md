@@ -16,9 +16,16 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python research.py
+python financing.py
 python -m unittest
 ```
 
 The first run downloads four public files into raw/. Compare sources.txt with the committed SHA-256 list to detect revisions. Upstream revisions may change the results. Retain raw/ for offline runs. The daily ledgers contain signed USD contributions on prior NAV, key rate durations in years, positive long DV01 in USD per bp, gross changes in weights, decimal returns and wealth relative to inception. Tests run after data download. The engine checks full repricing, KRD aggregation and cumulative dollar reconciliation on every run.
 
 Research simulation only. No executable quotes or futures fills.
+
+## Funding and duration controls
+
+[Research note](REPORT.md#funding) · [Matched exposures and break-even rates](controls.csv) · [Pre-2022 weights](frozen.csv) · [Funding scenarios](funding.csv)
+
+Over 2022–25, C gained 10.48 percentage points relative to the eight-year benchmark. A static portfolio with C's realized average key rate durations accounted for 8.32 points. The remaining 2.16 points include trading costs and compounding. These are retrospective diagnostics on an already examined sample.
