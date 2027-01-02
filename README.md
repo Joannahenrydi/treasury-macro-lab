@@ -1,5 +1,7 @@
 # Treasury Macro Lab
 
+[Repo funding, term premia and leverage](REPO.md)
+
 [Forward-looking yield forecasts and entry decisions](FORWARD.md)
 
 [The value of sitting out a funded Treasury trade](PARTICIPATION.md)

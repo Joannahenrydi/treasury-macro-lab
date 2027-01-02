@@ -1,0 +1,3 @@
+8db3461bc4442ed7f61027c35a12d31a3b77ce6e9f151586040b038dcf2e6807 https://www.federalreserve.gov/data/yield-curve-tables/feds200628.csv
+707398825f17fc9a25a8d2401d7417a76c44c2ac03e694432f082d774bf83ac2 https://markets.newyorkfed.org/api/rates/secured/all/search.csv?startDate=2018-04-02&endDate=2025-12-31
+6cc22b1e8dc6cea3ed28f70856ea391bf4151f3affb1f0ea17ae2ae90d9c31b2 https://www.newyorkfed.org/medialibrary/media/research/data_indicators/ACMTermPremium.xlsx
