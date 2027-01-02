@@ -1,6 +1,6 @@
 # Treasury Macro Lab
 
-**Working paper** · [From Asset Returns to Balance Sheet Economics](Balance-Sheet-Economics.pdf) · Joannahenrydi · CC BY 4.0
+**Working paper** · [From Asset Returns to Balance Sheet Economics](Balance-Sheet-Economics.pdf) · [Figshare DOI](https://doi.org/10.6084/m9.figshare.35537482) · Joannahenrydi · CC BY 4.0
 
 [Exposure boundary results](boundary.csv) · Run `python boundary.py` to repeat the sensitivity test and `python paper.py` to assemble the PDF from the research notes with Pandoc and XeLaTeX.
 
@@ -24,7 +24,7 @@
 
 [Balance-sheet costs and maturity rankings](ECONOMICS.md)
 
-[Rolling four-year attribution](ROLLING.md) · [Live dashboard](https://joannahenrydi.github.io/treasury-macro-lab/) · [Working paper DOI](https://doi.org/10.6084/m9.figshare.35528314.v2)
+[Rolling four-year attribution](ROLLING.md) · [Live dashboard](https://joannahenrydi.github.io/treasury-macro-lab/) · [Earlier working paper DOI](https://doi.org/10.6084/m9.figshare.35528314.v2)
 
 **Joannahenrydi** · [v1.0.0](https://github.com/Joannahenrydi/treasury-macro-lab/releases/tag/v1.0.0) · [PDF report](REPORT.pdf) · [Download offline dashboard](https://github.com/Joannahenrydi/treasury-macro-lab/releases/download/v1.0.0/dashboard.html)
 
