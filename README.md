@@ -1,5 +1,7 @@
 # Treasury Macro Lab
 
+[Liquidity spirals, cash buffers and forced deleveraging](LIQUIDITY.md)
+
 [Repo funding, term premia and leverage](REPO.md)
 
 [Forward-looking yield forecasts and entry decisions](FORWARD.md)
