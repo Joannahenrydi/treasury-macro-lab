@@ -1,5 +1,7 @@
 # Treasury Macro Lab
 
+[The value of sitting out a funded Treasury trade](PARTICIPATION.md)
+
 [From Asset Returns to Balance Sheet Economics — portfolio allocation study](ALLOCATION.md)
 
 [Balance-sheet costs and maturity rankings](ECONOMICS.md)
