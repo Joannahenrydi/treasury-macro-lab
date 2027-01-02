@@ -36,17 +36,18 @@ def settle(value, debt, cash, haircut, roll=1.0, impact=0.005):
     return left, debt, cash, margin, call, paid, sale, loss
 
 
-def simulate(frame, buffer, mode, scenario):
+def simulate(frame, buffer, mode, scenario, *, prepayment=0, cash_drag_bp=0):
     v = 100.0
-    d = 90.0 - (buffer if mode == "prepay" else 0.0)
+    d = 90.0 - prepayment - (buffer if mode == "prepay" else 0.0)
     c = buffer if mode == "cash" else 0.0
     fired = False
-    for date, ret, funding, shock in frame:
+    for date, ret, funding, shock, *days in frame:
+        cash_rate = funding - (cash_drag_bp * days[0] / 3600000 if cash_drag_bp else 0)
         prior = v + c - d
-        income = v * ret + (c - d) * funding
+        income = v * ret + c * cash_rate - d * funding
         v *= 1 + ret
         d *= 1 + funding
-        c *= 1 + funding
+        c *= 1 + cash_rate
         h = (
             0.05
             if scenario == "Base"
