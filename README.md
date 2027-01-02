@@ -1,5 +1,7 @@
 # Treasury Macro Lab
 
+[Balance-sheet costs and maturity rankings](ECONOMICS.md)
+
 [Rolling four-year attribution](ROLLING.md) · [Live dashboard](https://joannahenrydi.github.io/treasury-macro-lab/) · [Working paper DOI](https://doi.org/10.6084/m9.figshare.35528314.v2)
 
 **Joannahenrydi** · [v1.0.0](https://github.com/Joannahenrydi/treasury-macro-lab/releases/tag/v1.0.0) · [PDF report](REPORT.pdf) · [Download offline dashboard](https://github.com/Joannahenrydi/treasury-macro-lab/releases/download/v1.0.0/dashboard.html)
