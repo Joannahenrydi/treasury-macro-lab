@@ -1,5 +1,7 @@
 # Treasury Macro Lab
 
+[From Asset Returns to Balance Sheet Economics — portfolio allocation study](ALLOCATION.md)
+
 [Balance-sheet costs and maturity rankings](ECONOMICS.md)
 
 [Rolling four-year attribution](ROLLING.md) · [Live dashboard](https://joannahenrydi.github.io/treasury-macro-lab/) · [Working paper DOI](https://doi.org/10.6084/m9.figshare.35528314.v2)
