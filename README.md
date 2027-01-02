@@ -1,5 +1,9 @@
 # Treasury Macro Lab
 
+**Working paper** · [From Asset Returns to Balance Sheet Economics](Balance-Sheet-Economics.pdf) · Joannahenrydi · CC BY 4.0
+
+[Exposure boundary results](boundary.csv) · Run `python boundary.py` to repeat the sensitivity test and `python paper.py` to assemble the PDF from the research notes with Pandoc and XeLaTeX.
+
 [A balance sheet frontier for Treasury portfolios](FRONTIER.md)
 
 [When does a Treasury portfolio have to sell? Monte Carlo and reverse stress tests](STRESS_MC.md)
