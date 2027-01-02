@@ -1,5 +1,7 @@
 # Treasury Macro Lab
 
+[Earlier rising-rate periods and four-year attribution, 1975–2025](HISTORY.md)
+
 **Working paper** · [From Asset Returns to Balance Sheet Economics](Balance-Sheet-Economics.pdf) · [Figshare DOI](https://doi.org/10.6084/m9.figshare.35537482) · Joannahenrydi · CC BY 4.0
 
 [Exposure boundary results](boundary.csv) · Run `python boundary.py` to repeat the sensitivity test and `python paper.py` to assemble the PDF from the research notes with Pandoc and XeLaTeX.
